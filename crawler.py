@@ -73,8 +73,8 @@ def crawl_hotdeals():
         response = requests.get(url, headers=headers)
         response.raise_for_status()
     except Exception as e:
-        print(f"Failed to fetch hotdeal list: {e}")
-        return
+    print(f"Failed to fetch hotdeal list: {e}")
+    raise
 
     soup = BeautifulSoup(response.text, 'html.parser')
     
